@@ -216,6 +216,7 @@ iSlideはMarp Core標準の出力へ追加処理（twemojiの無効化、`@impor
 | --- | --- |
 | `iSlide.html` | アプリ本体（UI・エディタ・プレビュー・入出力） |
 | `assets/marp-core.bundle.js` | Marp Core のビルド済みバンドル（生成物） |
+| `CHANGELOG.md` | 主要な変更履歴 |
 | `LICENSE` | iSlide 自身のライセンス（MIT License） |
 | `THIRD-PARTY-NOTICES.txt` | バンドルに含まれる第三者ライブラリの著作権表示・ライセンス全文 |
 | `build/entry.js` | バンドルのエントリポイント |
@@ -226,6 +227,10 @@ iSlideはMarp Core標準の出力へ追加処理（twemojiの無効化、`@impor
 
 `iSlide.html` は、`<style>`（アプリUIのCSS）、HTML（ツールバーとレイアウト）、プレビュー用iframeのテンプレート、`<script>`（アプリ本体）の順に構成しています。
 プレビューは iframe 内で描画し、親ページとは `postMessage` のみでやり取りします。これによりスライドのCSSがアプリUIへ影響せず、`file://` からの起動でも動作します。
+
+## 変更履歴
+
+主要な変更は [CHANGELOG.md](CHANGELOG.md) に記録しています。
 
 ## ライセンス
 
