@@ -9,6 +9,14 @@ iSlide の主要な変更を新しい順に記録します。軽微な修正や�
 - **依存ライブラリ**: アプリのバージョンとは別に、利用・保守に影響する変更だけを記載します（現在の版は末尾の「[依存ライブラリ](#依存ライブラリ)」を参照）。
 - **更新**: 主要な変更（機能・出力・依存・ライセンス・運用に影響するもの）をマージする際に、この文書も更新します。READMEの利用・開発手順とは重複させません。
 
+## 2026-12-19（アプリ version 0.1.1 のまま）
+
+### GitHub Actions の依存バージョン更新（Issue [#15](https://github.com/YanTKYS/slide/issues/15)）
+
+- workflow が使う公式Actionを更新しました。`actions/checkout` v4→v7、`actions/setup-node` v4→v7、`actions/upload-artifact` v4→v7、`actions/download-artifact` v4→v8（いずれも実行環境は node24）。
+- `verify-bundle.yml` の checkout に `persist-credentials: false` を追加しました（読み取り専用jobで認証情報を残さないため）。
+- バンドルの生成・検証・実行条件・Node.js のバージョンは変わりません。アプリ・依存・配備対象への影響はありません。
+
 ## 2026-12-18（アプリ version 0.1.1 のまま）
 
 ### AGENTS.md の追加（Issue [#13](https://github.com/YanTKYS/slide/issues/13)）
