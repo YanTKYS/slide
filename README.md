@@ -200,6 +200,21 @@ npm run build     # assets/marp-core.bundle.js を再生成
 
 `package.json` の `@marp-team/marp-core` はバージョンを完全固定しています（例: `"4.4.0"`、範囲指定はしない）。同梱バンドルと依存関係の内容を常に一致させるためです。更新後は `package.json` と `package-lock.json` の両方が新しいバージョンで整合していることを確認してください。
 
+### 内包ライブラリだけを更新する
+
+`markdown-it` など Marp Core が内部で使うライブラリは `package.json` に直接書かず、`package-lock.json` で版を固定しています。
+Dependabot の設定は直接依存の2つだけを対象にしているため、脆弱性の修正版はローカルで取り込みます。
+
+```bash
+npm ci
+npm update markdown-it linkify-it js-yaml   # 対象名を指定。指定範囲内の最新版へ lockfile だけを更新
+npm ls markdown-it linkify-it js-yaml       # 版を確認
+npm run build
+npm test                                    # THIRD-PARTY-NOTICES.txt との版の不一致を検出
+```
+
+`npm test` が失敗したら、`THIRD-PARTY-NOTICES.txt` の版とライセンス全文を更新して再実行します。
+
 ### 更新後の確認項目
 
 iSlideはMarp Core標準の出力へ追加処理（twemojiの無効化、`@import` の除去、iframe内での描画、Marp Coreが生成するscriptの再有効化）を行っており、Marp Core側の変更で壊れやすい箇所です。更新時は次を手動で確認してください。
@@ -210,7 +225,7 @@ iSlideはMarp Core標準の出力へ追加処理（twemojiの無効化、`@impor
 - プレゼン表示 / HTML出力 / 印刷（PDF）
 - ブラウザConsoleに致命的エラーが出ていないこと
 - iSlide自身から予期しない外部通信が発生していないこと（開発者ツールのNetworkタブで確認）
-- バンドルに含まれる依存ライブラリが増減・更新された場合は、`THIRD-PARTY-NOTICES.txt` の一覧とライセンス全文を更新すること（「[ライセンス](#ライセンス)」）
+- バンドルに含まれる依存ライブラリが増減・更新された場合は、`THIRD-PARTY-NOTICES.txt` の一覧とライセンス全文を更新し、`npm test` で版の一致を確認すること（「[ライセンス](#ライセンス)」）
 
 ## 構成
 
@@ -223,6 +238,7 @@ iSlideはMarp Core標準の出力へ追加処理（twemojiの無効化、`@impor
 | `THIRD-PARTY-NOTICES.txt` | バンドルに含まれる第三者ライブラリの著作権表示・ライセンス全文 |
 | `build/entry.js` | バンドルのエントリポイント |
 | `build/build.mjs` | esbuild によるビルドスクリプト |
+| `test/bundle.test.mjs` | 同梱内容と `THIRD-PARTY-NOTICES.txt` の版の一致を確認するテスト（`npm test`） |
 | `.github/dependabot.yml` | Marp Core / esbuild の更新PRを作成するDependabot設定 |
 | `.github/workflows/verify-bundle.yml` | PR検証workflow（同梱バンドルが最新かを確認する） |
 | `.github/workflows/update-bundle.yml` | 手動実行でバンドルを再生成し、指定branchへcommitするworkflow（権限の分離方針はファイル冒頭のコメントを参照） |

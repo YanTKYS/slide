@@ -29,11 +29,11 @@ Packages
 - entities@4.5.0 (BSD-2-Clause)
 - github-markdown-css@5.9.0 (MIT)
 - highlight.js@11.11.2 (BSD-3-Clause)
-- js-yaml@4.3.1 (MIT)
+- js-yaml@4.3.3 (MIT)
 - katex@0.17.0 (MIT)
-- linkify-it@5.0.2 (MIT)
+- linkify-it@5.0.4 (MIT)
 - lodash.kebabcase@4.1.1 (MIT)
-- markdown-it@14.3.0 (MIT)
+- markdown-it@14.4.1 (MIT)
 - markdown-it-front-matter@0.2.4 (MIT)
 - mathjax-full@3.2.2 (Apache-2.0)
 - mdurl@2.1.0 (MIT)
@@ -42,7 +42,7 @@ Packages
 - picocolors@1.1.1 (ISC)
 - postcss@8.5.26 (MIT)
 - postcss-nesting@13.0.2 (MIT-0)
-- postcss-selector-parser@7.1.5 (MIT)
+- postcss-selector-parser@7.1.8 (MIT)
 - punycode.js@2.3.1 (MIT)
 - uc.micro@2.1.0 (MIT)
 - util-deprecate@1.0.2 (MIT)
@@ -271,7 +271,7 @@ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ==============================================================================
-js-yaml@4.3.1
+js-yaml@4.3.3
 License: MIT
 Source: nodeca/js-yaml
 ==============================================================================
@@ -327,7 +327,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ==============================================================================
-linkify-it@5.0.2
+linkify-it@5.0.4
 License: MIT
 Source: markdown-it/linkify-it
 ==============================================================================
@@ -410,7 +410,7 @@ licenses; we recommend you read them, as their terms may differ from the
 terms above.
 
 ==============================================================================
-markdown-it@14.3.0
+markdown-it@14.4.1
 License: MIT
 Source: markdown-it/markdown-it
 ==============================================================================
@@ -1020,7 +1020,7 @@ Source: https://github.com/csstools/postcss-plugins.git
 (License text identical to that of @csstools/postcss-is-pseudo-class; see above.)
 
 ==============================================================================
-postcss-selector-parser@7.1.5
+postcss-selector-parser@7.1.8
 License: MIT
 Source: https://github.com/postcss/postcss-selector-parser.git
 ==============================================================================

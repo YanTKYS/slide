@@ -4,7 +4,8 @@
   "description": "Marp Markdownをブラウザ上で編集・プレビュー・出力する静的HTMLツール",
   "private": true,
   "scripts": {
-    "build": "node build/build.mjs"
+    "build": "node build/build.mjs",
+    "test": "node --test"
   },
   "repository": {
     "type": "git",
